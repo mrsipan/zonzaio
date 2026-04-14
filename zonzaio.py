@@ -101,8 +101,7 @@ class Route:
         if self.methods and request.method not in self.methods:
             return None
 
-        matcher = self.regex.match(request.url.path)
-        if matcher is None:
+        if matcher := self.regex.match(request.url.path) is None:
             return None
 
         # 2. Build kwargs with path variables
@@ -133,8 +132,11 @@ class Route:
                 request.method in ("POST", "PUT", "PATCH")
                 ):
                 # Parse form data for POST bodies
-                if content_type.startswith("application/x-www-form-urlencoded") or \
-                   content_type.startswith("multipart/form-data"):
+                if (
+                    content_type.
+                    startswith("application/x-www-form-urlencoded") or
+                    content_type.startswith("multipart/form-data")
+                    ):
                     form_data = await request.form()
 
         # Collect query params (for 'params' source)
